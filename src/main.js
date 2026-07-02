@@ -301,36 +301,3 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js');
   });
 }
-
-// --- PWA Install Flow ---
-let deferredPrompt;
-
-function getInstallBtn() {
-  const header = document.querySelector('qr-header');
-  return header ? header.querySelector('#install-pwa-btn') : document.getElementById('install-pwa-btn');
-}
-
-window.addEventListener('beforeinstallprompt', (e) => {
-  // Prevent the mini-infobar from appearing on mobile
-  e.preventDefault();
-  // Stash the event so it can be triggered later.
-  deferredPrompt = e;
-  // Update UI notify the user they can install the PWA
-  const installBtn = getInstallBtn();
-  if (installBtn) {
-    installBtn.hidden = false;
-  }
-});
-
-document.addEventListener('click', async (e) => {
-  if (e.target && e.target.id === 'install-pwa-btn') {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') {
-        e.target.hidden = true;
-      }
-      deferredPrompt = null;
-    }
-  }
-});

@@ -56,7 +56,6 @@ body {
   color: var(--text);
 }
 .github-badge {
-  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
