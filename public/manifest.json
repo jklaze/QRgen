@@ -1,8 +1,9 @@
 {
   "name": "QR Generator",
   "short_name": "QRGen",
+  "id": "/",
   "start_url": "/",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#0f0a1f",
   "theme_color": "#0f0a1f",
   "description": "A customizable QR code generator with PWA support.",
